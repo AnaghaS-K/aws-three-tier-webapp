@@ -4,7 +4,7 @@ Highly available 3-tier web app on AWS, built via console and Terraform
 ### Step 0: Billing Alarm
 Set up a CloudWatch billing alarm (us-east-1) to alert via SNS email if total account 
 charges exceed $1, as a safety check while building in the free tier.
-![Billing Alarm](screenshots/step0-billing-alarm.png)
+![Billing Alarm](screenshots/Step0-billing-alarm.png)
 
 "Billing alarm was created manually via console; Terraform equivalent included in main.tf for reference — not applied, to avoid a duplicate alarm."
 
@@ -12,7 +12,19 @@ charges exceed $1, as a safety check while building in the free tier.
 Custom VPC (`10.0.0.0/16`) across 2 Availability Zones — 2 public subnets (routed to an Internet
 Gateway) and 2 private subnets (local routing only, for the database layer).
 
-![VPC and Subnets](screenshots/step1-vpc.png)
+![VPC and Subnets](screenshots/Step1-Create-VPC-and-Subnets.png)
 
 **Terraform equivalent:** [`terraform/modules/network/`](terraform/modules/network/)
+*(documented, not applied)*
+
+### Step 2: Security Groups
+Created three security groups forming a tier-scoped chain — each layer only accepts traffic from
+the layer in front of it, not from the internet directly:
+- **alb-sg**: allows HTTP (80) from the internet
+- **ec2-sg**: allows HTTP (80) from alb-sg only
+- **rds-sg**: allows MySQL (3306) from ec2-sg only
+
+![Security Groups](screenshots/Step2-Create-security-groups-for-ALB-EC2-RDS.png)
+
+**Terraform equivalent:** [`terraform/modules/security/`](terraform/modules/security/)
 *(documented, not applied)*
