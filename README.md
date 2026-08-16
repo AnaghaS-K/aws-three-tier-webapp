@@ -28,3 +28,13 @@ the layer in front of it, not from the internet directly:
 
 **Terraform equivalent:** [`terraform/modules/security/`](terraform/modules/security/)
 *(documented, not applied)*
+
+### Step 3: IAM Role for EC2
+Created an IAM role for EC2 instances with the AmazonSSMManagedInstanceCore policy attached,
+allowing instance access via AWS Systems Manager Session Manager instead of SSH key pairs —
+removing the need for open inbound SSH ports.
+
+![IAM Role](screenshots/Step3-Create-IAM-role-for-EC2.png)
+
+**Terraform equivalent:** [`terraform/modules/security/`](terraform/modules/security/)
+*(documented, not applied — same module as the security groups)*
