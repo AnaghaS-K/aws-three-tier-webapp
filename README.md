@@ -48,3 +48,12 @@ the page, so load balancing is visible later.
 
 **Terraform equivalent:** [`terraform/modules/compute/`](terraform/modules/compute/)
 *(documented, not applied)*
+
+### Step 5: Target Group and Application Load Balancer
+Created a target group with HTTP health checks on `/` and an internet-facing Application Load
+Balancer across both public subnets, with an HTTP:80 listener forwarding to the target group.
+
+![Load Balancer](screenshots/Step5-Create-ALB.png)
+
+**Terraform equivalent:** [`terraform/modules/alb/`](terraform/modules/alb/)
+*(documented, not applied)*
