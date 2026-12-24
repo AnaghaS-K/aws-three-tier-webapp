@@ -38,3 +38,13 @@ removing the need for open inbound SSH ports.
 
 **Terraform equivalent:** [`terraform/modules/security/`](terraform/modules/security/)
 *(documented, not applied — same module as the security groups)*
+
+### Step 4: Launch Template
+Created a launch template (Amazon Linux 2023, t3.micro) that attaches the EC2 security group and
+IAM instance profile, with a user data script that installs nginx and shows the instance ID on
+the page, so load balancing is visible later.
+
+![Launch Template](screenshots/Step4-Launch-Template.png)
+
+**Terraform equivalent:** [`terraform/modules/compute/`](terraform/modules/compute/)
+*(documented, not applied)*
