@@ -66,3 +66,13 @@ target-tracking policy that scales on 60% average CPU.
 ![Auto Scaling Group](screenshots/Step6-Create-ASG.png)
 
 **Terraform equivalent:** [`terraform/modules/compute/`](terraform/modules/compute/)
+
+
+### Step 7: RDS Database
+Created a MySQL RDS instance (db.t3.micro, 20 GiB) in a DB subnet group spanning the two private
+subnets, with public access disabled and the rds-sg security group attached, so only the EC2
+tier can reach it on port 3306.
+
+![RDS Database](screenshots/Step7-Create-RDS.png)
+
+**Terraform equivalent:** [`terraform/modules/database/`](terraform/modules/database/)
