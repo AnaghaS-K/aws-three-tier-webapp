@@ -15,7 +15,7 @@ Gateway) and 2 private subnets (local routing only, for the database layer).
 ![VPC and Subnets](screenshots/Step1-Create-VPC-and-Subnets.png)
 
 **Terraform equivalent:** [`terraform/modules/network/`](terraform/modules/network/)
-*(documented, not applied)*
+
 
 ### Step 2: Security Groups
 Created three security groups forming a tier-scoped chain — each layer only accepts traffic from
@@ -27,7 +27,7 @@ the layer in front of it, not from the internet directly:
 ![Security Groups](screenshots/Step2-Create-security-groups-for-ALB-EC2-RDS.png)
 
 **Terraform equivalent:** [`terraform/modules/security/`](terraform/modules/security/)
-*(documented, not applied)*
+
 
 ### Step 3: IAM Role for EC2
 Created an IAM role for EC2 instances with the AmazonSSMManagedInstanceCore policy attached,
@@ -37,7 +37,7 @@ removing the need for open inbound SSH ports.
 ![IAM Role](screenshots/Step3-Create-IAM-role-for-EC2.png)
 
 **Terraform equivalent:** [`terraform/modules/security/`](terraform/modules/security/)
-*(documented, not applied — same module as the security groups)*
+
 
 ### Step 4: Launch Template
 Created a launch template (Amazon Linux 2023, t3.micro) that attaches the EC2 security group and
@@ -47,7 +47,7 @@ the page, so load balancing is visible later.
 ![Launch Template](screenshots/Step4-Launch-Template.png)
 
 **Terraform equivalent:** [`terraform/modules/compute/`](terraform/modules/compute/)
-*(documented, not applied)*
+
 
 ### Step 5: Target Group and Application Load Balancer
 Created a target group with HTTP health checks on `/` and an internet-facing Application Load
@@ -56,4 +56,13 @@ Balancer across both public subnets, with an HTTP:80 listener forwarding to the 
 ![Load Balancer](screenshots/Step5-Create-ALB.png)
 
 **Terraform equivalent:** [`terraform/modules/alb/`](terraform/modules/alb/)
-*(documented, not applied)*
+
+
+### Step 6: Auto Scaling Group
+Created an Auto Scaling Group (min 2, desired 2, max 4) across both public subnets using the
+launch template, attached to the load balancer's target group with ELB health checks, and a
+target-tracking policy that scales on 60% average CPU.
+
+![Auto Scaling Group](screenshots/Step6-Create-ASG.png)
+
+**Terraform equivalent:** [`terraform/modules/compute/`](terraform/modules/compute/)
