@@ -76,3 +76,19 @@ tier can reach it on port 3306.
 ![RDS Database](screenshots/Step7-Create-RDS.png)
 
 **Terraform equivalent:** [`terraform/modules/database/`](terraform/modules/database/)
+
+
+### Step 8: Testing and Cleanup
+Verified the full path by opening the ALB DNS name in a browser and refreshing to confirm traffic
+was served by different instances. Tested high availability by manually terminating an instance and
+watching the Auto Scaling Group launch a replacement that became healthy in the target group.
+
+![Target Group](screenshots/Step8-Target-Group-Healthy.png)
+![ASG Activity](screenshots/Step8-ASG-Activity.png)
+![RDS Available](screenshots/Step8-RDS-Available.png)
+![ALB in Browser](screenshots/Step8-ALB-Browser.png)
+
+**Troubleshooting note:** The page initially showed a blank instance ID. Amazon Linux 2023
+enforces IMDSv2, so the user data script had to request a session token before reading the
+instance metadata. Updated the script accordingly.
+
