@@ -96,3 +96,25 @@ watching the Auto Scaling Group launch a replacement that became healthy in the 
 enforces IMDSv2, so the user data script had to request a session token before reading the
 instance metadata. Updated the script accordingly.
 
+
+## Design Decisions
+
+- **No NAT Gateway:** EC2 instances sit in public subnets, protected by security groups that only
+  accept traffic from the load balancer. The usual pattern is private subnets plus a NAT Gateway,
+  but NAT Gateways aren't covered by the free tier and cost roughly $32/month. In production I
+  would move the instances to private subnets and add a NAT Gateway (or VPC endpoints).
+- **Database in private subnets:** RDS has no public access and only accepts MySQL traffic
+  (port 3306) from the EC2 security group, so the database is never reachable from the internet.
+- **Tier-scoped security groups:** `alb-sg` accepts HTTP from the internet, `ec2-sg` only from
+  `alb-sg`, and `rds-sg` only from `ec2-sg`. Each layer can only be reached through the one in
+  front of it.
+- **Multi-AZ RDS turned off:** Multi-AZ keeps a standby copy in a second zone, but it doubles
+  database usage and falls outside the free tier. The DB subnet group still spans two zones, so
+  enabling it later is a single setting (`multi_az = true` in the Terraform code).
+- **No SSH key pairs:** Instances use an IAM role with `AmazonSSMManagedInstanceCore`, so access
+  is through Systems Manager Session Manager and port 22 is never opened.
+- **Auto Scaling across two zones:** The Auto Scaling Group (min 2, max 4) spreads instances over
+  two Availability Zones and uses load balancer health checks, so a failed instance is replaced
+  automatically and one zone going down doesn't take the site offline.
+- **Cost control:** Free-tier instance sizes (`t3.micro`, `db.t3.micro`), a $1 billing alarm, and
+  tearing down all resources after each testing session.
